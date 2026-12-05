@@ -140,34 +140,6 @@ export function EntrySheet({ mode, today, categories, onClose, onDone }: Props) 
           }}
         />
 
-        {type === 'expense' && (
-          <div className="field">
-            <span className="field-label" id="entry-category-label">
-              Категория
-            </span>
-            <div className="chips" role="radiogroup" aria-labelledby="entry-category-label">
-              {categories.map((category) => (
-                <button
-                  key={category.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={category.id === categoryId}
-                  className="chip"
-                  style={categoryStyle(category.color)}
-                  onMouseDown={keepFocus}
-                  onClick={() => {
-                    setCategoryId(category.id)
-                    setError(null)
-                  }}
-                >
-                  <span className="dot" />
-                  {category.name}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-
         <div className="field">
           <label htmlFor="entry-name">{type === 'income' ? 'Откуда' : 'Название'}</label>
           <input
@@ -212,6 +184,34 @@ export function EntrySheet({ mode, today, categories, onClose, onDone }: Props) 
             }}
           />
         </div>
+
+        {type === 'expense' && (
+          <div className="field">
+            <span className="field-label" id="entry-category-label">
+              Категория
+            </span>
+            <div className="chips" role="radiogroup" aria-labelledby="entry-category-label">
+              {categories.map((category) => (
+                <button
+                  key={category.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={category.id === categoryId}
+                  className="chip"
+                  style={categoryStyle(category.color)}
+                  onMouseDown={keepFocus}
+                  onClick={() => {
+                    setCategoryId(category.id)
+                    setError(null)
+                  }}
+                >
+                  <span className="dot" />
+                  {category.name}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
       </form>
     </Sheet>
   )

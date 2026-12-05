@@ -50,12 +50,10 @@ export function addDays(date: ISODate, days: number): ISODate {
   return toISODate(new Date(year, month - 1, day + days))
 }
 
-/** Дата записи в списке: «сегодня», «вчера» или «5 дек». */
-export function formatEntryDate(date: ISODate, today: ISODate): string {
-  if (date === today) return 'сегодня'
-  if (date === addDays(today, -1)) return 'вчера'
+/** Дата записи в списке: '2026-12-01' → «01.12 дек». */
+export function formatEntryDate(date: ISODate): string {
   const { month, day } = parts(date)
-  return `${day} ${MONTHS_SHORT[month - 1]}`
+  return `${pad(day)}.${pad(month)} ${MONTHS_SHORT[month - 1]}`
 }
 
 /** Время копии или экспорта: «5 декабря, 14:30». */

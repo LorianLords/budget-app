@@ -63,7 +63,6 @@ export function MonthScreen(props: Props) {
                   key={entry.id}
                   entry={entry}
                   category={categoryById.get(entry.categoryId ?? '')}
-                  today={today}
                   onOpen={props.onOpenEntry}
                 />
               ))}
@@ -79,7 +78,6 @@ export function MonthScreen(props: Props) {
             active={active}
             unused={unused}
             entries={entries}
-            today={today}
             onOpenEntry={props.onOpenEntry}
           />
         </section>

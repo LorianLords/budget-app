@@ -18,10 +18,9 @@ describe('даты', () => {
     expect(addDays('2026-12-31', 1)).toBe('2027-01-01')
   })
 
-  it('formatEntryDate: сегодня, вчера, дата', () => {
-    expect(formatEntryDate('2026-12-05', '2026-12-05')).toBe('сегодня')
-    expect(formatEntryDate('2026-12-04', '2026-12-05')).toBe('вчера')
-    expect(formatEntryDate('2026-12-01', '2026-12-05')).toBe('1 дек')
+  it('formatEntryDate: «01.12 дек»', () => {
+    expect(formatEntryDate('2026-12-01')).toBe('01.12 дек')
+    expect(formatEntryDate('2026-05-31')).toBe('31.05 мая')
   })
 
   it('daysBetween считает полные дни', () => {

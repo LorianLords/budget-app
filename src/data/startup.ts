@@ -14,12 +14,33 @@ import { DEFAULT_CATEGORIES } from './categories'
 import { backupDb, db } from './db'
 import { DB_NAME, SCHEMA_VERSION } from './schema'
 
-export async function startApp(now = new Date()): Promise<void> {
+/** Шаги запуска. По ним видно, где запуск остановился, если он завис. */
+export type StartupStep = 'backups' | 'check' | 'open' | 'seed' | 'month' | 'daily'
+
+export const STEP_LABELS: Record<StartupStep, string> = {
+  backups: 'открытие копий',
+  check: 'проверка версии данных',
+  open: 'открытие данных',
+  seed: 'первые настройки',
+  month: 'открытие месяца',
+  daily: 'ежедневная копия',
+}
+
+export async function startApp(
+  now = new Date(),
+  onStep: (step: StartupStep) => void = () => {},
+): Promise<void> {
+  onStep('backups')
   await backupDb.open()
+  onStep('check')
   await backupBeforeUpgrade(DB_NAME, SCHEMA_VERSION, now)
+  onStep('open')
   await db.open()
+  onStep('seed')
   await seedDefaults()
+  onStep('month')
   await ensureCurrentMonth(toISODate(now))
+  onStep('daily')
   await ensureDailyBackup(now)
   void requestPersistentStorage()
 }

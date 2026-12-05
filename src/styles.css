@@ -47,13 +47,13 @@
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --bg: #111814;
-    --surface: #19231e;
-    --surface-2: #232f29;
+    --bg: #18211c;
+    --surface: #212c26;
+    --surface-2: #2b3832;
     --ink: #e7ede8;
     --muted: #9aa89f;
     --faint: #6e7b74;
-    --line: #2a3630;
+    --line: #33403a;
     --accent: #2e8560;
     --accent-press: #277353;
     --accent-soft: #1f3a2e;
@@ -64,7 +64,7 @@
     --backdrop: rgba(0, 0, 0, 0.55);
     --shadow: none;
     --toast-bg: #e7ede8;
-    --toast-ink: #111814;
+    --toast-ink: #18211c;
     --toast-action: #1f6b4f;
 
     --t-home: #5aa7cc;
@@ -90,6 +90,11 @@
 }
 html {
   -webkit-text-size-adjust: 100%;
+}
+/* Без «потяни вниз, чтобы обновить»: случайная перезагрузка не нужна, обновление — кнопкой */
+html,
+body {
+  overscroll-behavior-y: none;
 }
 body {
   margin: 0;
@@ -328,6 +333,19 @@ p {
 }
 .entry-amount.income {
   color: var(--income);
+}
+/* Справа: сумма, под ней дата */
+.entry-side {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.entry-date {
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 /* ===== Категории ===== */

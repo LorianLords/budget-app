@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { Category, Entry, ISODate } from '../data/types'
+import type { Category, Entry } from '../data/types'
 import { entriesOfCategory, type CategoryStat } from '../lib/calc'
 import { formatNumber } from '../lib/money'
 import { countText, EXPENSE_FORMS } from '../lib/text'
@@ -11,12 +11,11 @@ interface Props {
   active: CategoryStat[]
   unused: Category[]
   entries: Entry[]
-  today: ISODate
   onOpenEntry: (entry: Entry) => void
 }
 
 /** Категории месяца: свежие сверху, нажатие раскрывает траты. Внизу — категории без трат. */
-export function CategoryList({ active, unused, entries, today, onOpenEntry }: Props) {
+export function CategoryList({ active, unused, entries, onOpenEntry }: Props) {
   const [openId, setOpenId] = useState<string | null>(null)
 
   return (
@@ -48,7 +47,6 @@ export function CategoryList({ active, unused, entries, today, onOpenEntry }: Pr
                         key={entry.id}
                         entry={entry}
                         category={category}
-                        today={today}
                         onOpen={onOpenEntry}
                         showCategory={false}
                       />

@@ -55,6 +55,12 @@ describe('первый запуск', () => {
     expect(db.verno).toBe(SCHEMA_VERSION)
   })
 
+  it('сообщает шаги запуска по порядку', async () => {
+    const steps: string[] = []
+    await startApp(DEC_5, (step) => steps.push(step))
+    expect(steps).toEqual(['backups', 'check', 'open', 'seed', 'month', 'daily'])
+  })
+
   it('повторный запуск ничего не дублирует', async () => {
     await startWithSetup()
     db.close()
