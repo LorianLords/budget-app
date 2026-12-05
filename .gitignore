@@ -1,0 +1,12 @@
+node_modules
+dist
+dev-dist
+coverage
+*.local
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea
+
+# Настройки Claude Code для этой машины
+.claude/
